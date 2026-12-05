@@ -10,6 +10,7 @@ const allowedOrigins = [
   "http://localhost:5173",
   "https://floral-ai-ten.vercel.app",
   "https://floral-6y7d378ol-tanishadhosele-2310s-projects.vercel.app",
+  "https://floral-fsd3f9irx-tanishadhosele-2310s-projects.vercel.app",
 ];
 
 //require('dotenv').config();
