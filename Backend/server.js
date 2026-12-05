@@ -11,6 +11,8 @@ const allowedOrigins = [
 ];
 
 require('dotenv').config();
+const dns = require('dns');
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 connectDB();
 
 app.use(
@@ -37,7 +39,7 @@ app.use("/api/flowers", flowerRoutes);
 app.use("/api/message", messageRoutes);
 app.use("/api/bouquets", bouquetRoutes);
 app.use(errorHandler);
-
+app.use('/api/saved-items', require('./routes/savedItemRoutes'));
 
 app.get('/', (req, res) => {
     res.send('Welcome to FloralAI Backend!');
