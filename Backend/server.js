@@ -1,6 +1,6 @@
-const express = require('express');
-const cors = require('cors');
-const connectDB = require('./config/db');
+const express = require("express");
+const cors = require("cors");
+const connectDB = require("./config/db");
 const app = express();
 const bouquetRoutes = require("./routes/bouquetRoutes");
 const errorHandler = require("./middleware/errorHandler");
@@ -10,21 +10,17 @@ const allowedOrigins = [
   "https://floral-6y7d378ol-tanishadhosele-2310s-projects.vercel.app",
 ];
 
-require('dotenv').config();
+require("dotenv").config();
 connectDB();
 
 app.use(
   cors({
-    origin: function (origin, callback) {
-      console.log("Origin:", origin);
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error("Not allowed by CORS"));
-      }
-    },
+    origin: allowedOrigins,
     credentials: true,
-  })
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    optionsSuccessStatus: 204,
+  }),
 );
 app.use(express.json());
 
@@ -38,13 +34,11 @@ app.use("/api/message", messageRoutes);
 app.use("/api/bouquets", bouquetRoutes);
 app.use(errorHandler);
 
-
-app.get('/', (req, res) => {
-    res.send('Welcome to FloralAI Backend!');
+app.get("/", (req, res) => {
+  res.send("Welcome to FloralAI Backend!");
 });
-
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
+  console.log(`Server is running on port ${PORT}`);
 });
