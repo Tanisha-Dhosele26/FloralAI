@@ -1,4 +1,5 @@
-const BASE_URL = "https://floralai.onrender.com/api";
+const BASE_URL = "http://localhost:5000/api"; 
+//"https://floralai.onrender.com/api";
 
 export const authFetch = async (endpoint, options = {}) => {
   const token = localStorage.getItem("token");

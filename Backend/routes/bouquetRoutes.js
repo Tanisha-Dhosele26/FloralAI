@@ -1,6 +1,8 @@
+
 const express = require("express");
 const router = express.Router();
-const auth = require("../middleware/auth"); 
+
+const auth = require("../middleware/auth");
 
 const {
   createBouquet,
@@ -8,23 +10,37 @@ const {
   updateMessage,
   finalizeBouquet,
   getMyBouquets,
+  deleteBouquet,
 } = require("../controllers/bouquetControllers");
 
-router.use(auth); // All routes below require auth
+const {
+  generateBouquetImages,
+} = require("../controllers/bouquetImageController");
 
-// CREATE
+// All routes require authentication
+router.use(auth);
+
+// CREATE BOUQUET
 router.post("/", createBouquet);
 
-// MY BOUQUETS
+// GET MY BOUQUETS
 router.get("/my", getMyBouquets);
 
-// UPDATE ADDONS
+// GENERATE THREE AI BOUQUET DESIGNS
+router.post("/generate-images", generateBouquetImages);
+
+// UPDATE ADD-ONS
 router.put("/:id/addons", updateAddOns);
 
 // UPDATE MESSAGE
 router.put("/:id/message", updateMessage);
 
-// FINAL STEP
+// FINALIZE BOUQUET
 router.put("/:id/finalize", finalizeBouquet);
 
+// DELETE BOUQUET
+router.delete("/:id", deleteBouquet);
+
 module.exports = router;
+
+
