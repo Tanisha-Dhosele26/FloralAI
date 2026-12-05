@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
@@ -10,7 +12,7 @@ const allowedOrigins = [
   "https://floral-6y7d378ol-tanishadhosele-2310s-projects.vercel.app",
 ];
 
-require('dotenv').config();
+//require('dotenv').config();
 connectDB();
 
 app.use(
