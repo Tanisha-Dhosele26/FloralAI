@@ -86,6 +86,10 @@ const Navbar = () => {
               </li>
             </>
           )}
+          <li className="hover:text-pink-500 flex items-center gap-1">
+  <Link to="/festival-cards">Festival Cards</Link>
+</li>
+
         </ul>
 
         {/* Mobile Menu Button */}

@@ -11,6 +11,9 @@ import Signup from "./pages/Signup";
 import Profile from "./pages/Profile";
 import BouquetResult from "./pages/bouquetResult";
 import MyBouquets from "./pages/myBouquets";
+// import SavedItemsTest from './pages/SavedItemsTest';
+import FestivalCards from "./pages/FestivalCards";
+import RemindersDashboard from "./pages/RemindersDashboard";
 
 const App = () => {
   return (
@@ -26,6 +29,8 @@ const App = () => {
           <Route path= "/profile" element={<Profile/>} />
           <Route path="/myBouquets" element={<MyBouquets />} />
           <Route path="/cardDesign" element={<CardDesignPage />} />
+           <Route path="/festival-cards" element={<FestivalCards />} />
+          <Route path="/reminders" element={<RemindersDashboard />} />
         </Routes>
        
     </>

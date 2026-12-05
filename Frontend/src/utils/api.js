@@ -1,4 +1,8 @@
-const BASE_URL = "https://floralai.onrender.com/api";
+// const BASE_URL = "https://floralai.onrender.com/api";
+const BASE_URL =
+  window.location.hostname === "localhost"
+    ? "http://localhost:5000/api"
+    : import.meta.env.VITE_API_URL || "https://floralai.onrender.com/api";
 
 export const authFetch = async (endpoint, options = {}) => {
   const token = localStorage.getItem("token");
