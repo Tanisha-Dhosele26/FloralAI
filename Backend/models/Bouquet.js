@@ -1,38 +1,70 @@
+
 const mongoose = require("mongoose");
 
 const flowerSchema = new mongoose.Schema({
   name: String,
-  image: String
+  image: String,
 });
 
-const bouquetSchema = new mongoose.Schema({
-  user: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User"
+const selectedBouquetSchema = new mongoose.Schema(
+  {
+    id: String,
+    name: String,
+    imageUrl: String,
+    publicId: String,
   },
+  { _id: false }
+);
 
-  occasion: String,
-  relationship: String,
-  personality: String,
+const bouquetSchema = new mongoose.Schema(
+  {
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
 
-  flowers: [flowerSchema], // dynamic array
+    occasion: String,
+    relationship: String,
+    personality: String,
 
-  addOns: [String], // or object if needed
+    flowers: [flowerSchema],
 
-  message: String,
+    addOns: [String],
 
-  selectedCard: {
-  id: String,
-  name: String,
-  bg: String,
-  stickers: [String]
- },
+    message: String,
 
-  digitalBouquetUrl: {
-  type: String,
-  default: "generated URL here"
-  }, // optional (PDF/image)
+    // Combined meaning of the recommended flowers
+    sweetSentence: {
+      type: String,
+      default: "",
+    },
 
-}, { timestamps: true });
+    // Selected AI-generated bouquet image
+    selectedBouquet: {
+      type: selectedBouquetSchema,
+      default: null,
+    },
+
+    selectedCard: {
+      id: String,
+      name: String,
+      bg: String,
+      stickers: [String],
+    },
+
+    digitalBouquetUrl: {
+      type: String,
+      default: null,
+    },
+
+    status: {
+      type: String,
+      enum: ["created", "customized", "completed"],
+      default: "created",
+    },
+  },
+  { timestamps: true }
+);
 
 module.exports = mongoose.model("Bouquet", bouquetSchema);

@@ -8,7 +8,7 @@ export const authFetch = async (endpoint, options = {}) => {
     headers: {
       "Content-Type": "application/json",
       ...(options.headers || {}),
-      ...(token && { Authorization: `Bearer ${token}` }), // only if token exists
+      ...(token && { Authorization: `Bearer ${token}` }),
     },
   });
 

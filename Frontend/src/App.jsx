@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Routes, Route } from "react-router-dom";
 
@@ -12,6 +13,7 @@ import Signup from "./pages/Signup";
 import Profile from "./pages/Profile";
 import BouquetResult from "./pages/bouquetResult";
 import MyBouquets from "./pages/myBouquets";
+import CardDesignPage from "./pages/CardDesignPage";
 
 import Reminders from "./pages/Reminders";
 import ReminderFormPage from "./pages/ReminderFormPage";

@@ -7,8 +7,7 @@ const errorHandler = require("./middleware/errorHandler");
 const { startReminderScheduler } = require("./services/reminderScheduler");
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://floral-ai-ten.vercel.app",
-  "https://floral-6y7d378ol-tanishadhosele-2310s-projects.vercel.app",
+  "https://floral-ai-ten.vercel.app"
 ];
 
 const PORT = process.env.PORT || 5000;
@@ -39,6 +38,7 @@ app.use(
     optionsSuccessStatus: 204,
   }),
 );
+
 app.use(express.json());
 
 const authRoutes = require("./routes/authRoutes");
