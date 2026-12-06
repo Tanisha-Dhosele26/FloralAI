@@ -13,13 +13,10 @@ import Signup from "./pages/Signup";
 import Profile from "./pages/Profile";
 import BouquetResult from "./pages/bouquetResult";
 import MyBouquets from "./pages/myBouquets";
-import CardDesignPage from "./pages/CardDesignPage";
 
 import Reminders from "./pages/Reminders";
 import ReminderFormPage from "./pages/ReminderFormPage";
-
 import CardDesignPage from "./pages/CardDesignPage";
-
 import GreetingCards from "./pages/GreetingCards";
 
 const App = () => {
@@ -43,9 +40,10 @@ const App = () => {
         <Route path="/reminders" element={<Reminders />} />
         <Route path="/reminders/new" element={<ReminderFormPage />} />
         <Route path="/reminders/edit/:id" element={<ReminderFormPage />} />
-
-        <Route path="/cardDesign" element={<CardDesignPage />} />
         <Route path="/reminders/:id/cards" element={<GreetingCards />} />
+
+        {/* Bouquet greeting card design */}
+        <Route path="/cardDesign" element={<CardDesignPage />} />
       </Routes>
 
       <Footer />

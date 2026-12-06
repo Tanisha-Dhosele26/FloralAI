@@ -1,4 +1,7 @@
-const BASE_URL = "http://localhost:5000/api";
+
+const BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api"
+).replace(/\/+$/, "");
 
 export const authFetch = async (endpoint, options = {}) => {
   const token = localStorage.getItem("token");
@@ -12,11 +15,14 @@ export const authFetch = async (endpoint, options = {}) => {
     },
   });
 
-  const data = await res.json();
+  const data = await res.json().catch(() => ({}));
 
   if (!res.ok) {
-    throw new Error(data.msg || data.message || "Request failed");
+    throw new Error(
+      data.msg || data.message || "Request failed"
+    );
   }
 
   return data;
 };
+
