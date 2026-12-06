@@ -10,6 +10,13 @@ const allowedOrigins = [
   "https://floral-ai-ten.vercel.app"
 ];
 
+
+
+const dns = require('dns');
+dns.setServers(['8.8.8.8', '1.1.1.1']);
+
+ main
+connectDB();
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
@@ -28,6 +35,7 @@ const startServer = async () => {
 };
 
 startServer();
+
 
 app.use(
   cors({
@@ -51,11 +59,22 @@ app.use("/api/auth", authRoutes);
 app.use("/api/flowers", flowerRoutes);
 app.use("/api/message", messageRoutes);
 app.use("/api/bouquets", bouquetRoutes);
+
+app.use(errorHandler);
+app.use('/api/saved-items', require('./routes/savedItemRoutes'));
+
+app.use(errorHandler);
+
+
+app.get('/', (req, res) => {
+  res.send('Welcome to FloralAI Backend!');
+
 app.use("/api/reminders", reminderRoutes);
 app.use(errorHandler);
 
 app.get("/", (req, res) => {
   res.send("Welcome to FloralAI Backend!");
+
 });
 
 app.listen(PORT, () => {
