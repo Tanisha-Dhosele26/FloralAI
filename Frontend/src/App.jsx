@@ -16,7 +16,7 @@ import MyBouquets from "./pages/myBouquets";
 
 // import SavedItemsTest from './pages/SavedItemsTest';
 import FestivalCards from "./pages/FestivalCards";
-import RemindersDashboard from "./pages/RemindersDashboard";
+// import RemindersDashboard from "./pages/RemindersDashboard";
 import CardDesignPage from "./pages/CardDesignPage";
 
 const App = () => {
@@ -35,7 +35,7 @@ const App = () => {
           <Route path="/myBouquets" element={<MyBouquets />} />
           <Route path="/cardDesign" element={<CardDesignPage />} />
            <Route path="/festival-cards" element={<FestivalCards />} />
-          <Route path="/reminders" element={<RemindersDashboard />} />
+          {/* <Route path="/reminders" element={<RemindersDashboard />} />  */}
         </Routes>
        
 
