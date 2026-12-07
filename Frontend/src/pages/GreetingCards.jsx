@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { authFetch } from "../utils/api";
@@ -54,7 +55,7 @@ const GreetingCards = () => {
 
   const handleDownload = async () => {
     const cardElement = document.getElementById(
-      `greeting-card-${selectedDesign}`,
+      `greeting-card-${selectedDesign}`
     );
 
     if (!cardElement) {
@@ -66,7 +67,6 @@ const GreetingCards = () => {
       setIsDownloading(true);
       setDownloadMessage("");
 
-      // Convert selected card into PNG
       const imageUrl = await toPng(cardElement, {
         quality: 1,
         pixelRatio: 2,
@@ -76,7 +76,6 @@ const GreetingCards = () => {
         },
       });
 
-      // Create download link
       const link = document.createElement("a");
 
       const safeName = (reminder.personName || "greeting")
@@ -86,7 +85,6 @@ const GreetingCards = () => {
 
       link.download = `${safeName}-${selectedDesign}-card.png`;
       link.href = imageUrl;
-
       link.click();
 
       setDownloadMessage("Greeting card downloaded successfully! 💌");
@@ -100,7 +98,7 @@ const GreetingCards = () => {
 
   const handleShare = async () => {
     const cardElement = document.getElementById(
-      `greeting-card-${selectedDesign}`,
+      `greeting-card-${selectedDesign}`
     );
 
     if (!cardElement) {
@@ -112,7 +110,6 @@ const GreetingCards = () => {
       setIsSharing(true);
       setShareMessage("");
 
-      // Convert selected card into PNG blob
       const blob = await toBlob(cardElement, {
         pixelRatio: 2,
         cacheBust: true,
@@ -127,13 +124,16 @@ const GreetingCards = () => {
         .replace(/[^a-z0-9]+/gi, "-")
         .replace(/^-|-$/g, "");
 
-      const file = new File([blob], `${safeName}-${selectedDesign}-card.png`, {
-        type: "image/png",
-      });
+      const file = new File(
+        [blob],
+        `${safeName}-${selectedDesign}-card.png`,
+        {
+          type: "image/png",
+        }
+      );
 
       const message = `Wishing you a very Happy ${reminder.occasion}! Sending you lots of love and beautiful wishes. ❤️`;
 
-      // Check whether browser supports sharing image files
       if (
         navigator.share &&
         navigator.canShare &&
@@ -147,7 +147,6 @@ const GreetingCards = () => {
 
         setShareMessage("Greeting card shared successfully! 💌");
       } else {
-        // Fallback: download image
         const imageUrl = URL.createObjectURL(blob);
 
         const link = document.createElement("a");
@@ -157,21 +156,14 @@ const GreetingCards = () => {
 
         setTimeout(() => URL.revokeObjectURL(imageUrl), 1000);
 
-        // Open WhatsApp with prefilled message
-        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
+          message
+        )}`;
 
-        const whatsappWindow = window.open(
-          whatsappUrl,
-          "_blank",
-          "noopener,noreferrer",
-        );
-
-        if (!whatsappWindow) {
-          window.location.href = whatsappUrl;
-        }
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
         setShareMessage(
-          "Card downloaded! Attach the downloaded PNG in WhatsApp.",
+          "Card downloaded! Attach the downloaded PNG in WhatsApp. If WhatsApp did not open, open it manually and attach the image."
         );
       }
     } catch (error) {
@@ -200,6 +192,7 @@ const GreetingCards = () => {
         <p className="text-red-500">{error}</p>
 
         <button
+          type="button"
           onClick={() => navigate("/reminders")}
           className="bg-pink-500 text-white px-5 py-2 rounded-lg"
         >
@@ -209,10 +202,15 @@ const GreetingCards = () => {
     );
   }
 
+  if (!reminder) {
+    return null;
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 to-white pt-28 pb-12 px-4">
       <div className="max-w-6xl mx-auto">
         <button
+          type="button"
           onClick={() => navigate("/reminders")}
           className="text-pink-600 hover:text-pink-700 mb-6"
         >
@@ -228,12 +226,10 @@ const GreetingCards = () => {
         </p>
 
         <div className="relative max-w-3xl mx-auto mt-10 overflow-hidden rounded-3xl border border-pink-100 bg-gradient-to-br from-white via-pink-50 to-rose-100 shadow-xl">
-          {/* Decorative background elements */}
           <div className="absolute -top-16 -right-12 h-48 w-48 rounded-full bg-pink-200/40 blur-3xl" />
           <div className="absolute -bottom-16 -left-12 h-48 w-48 rounded-full bg-rose-200/40 blur-3xl" />
 
           <div className="relative z-10 p-6 md:p-10">
-            {/* Occasion badge */}
             <div className="flex justify-center mb-6">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-5 py-2 text-sm font-semibold text-pink-600 shadow-sm border border-pink-100">
                 {reminder.occasion === "Birthday" ? "🎂" : "💍"}
@@ -241,7 +237,6 @@ const GreetingCards = () => {
               </span>
             </div>
 
-            {/* Recipient details */}
             <div className="text-center">
               <p className="text-sm uppercase tracking-[0.3em] text-gray-500 font-medium">
                 A special celebration for
@@ -263,7 +258,6 @@ const GreetingCards = () => {
               </p>
             </div>
 
-            {/* Information cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
               <div className="flex items-center gap-4 rounded-2xl bg-white/80 border border-pink-100 p-5 shadow-sm">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-pink-100 text-2xl">
@@ -297,21 +291,19 @@ const GreetingCards = () => {
                         day: "numeric",
                         month: "long",
                         year: "numeric",
-                      },
+                      }
                     )}
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Bottom decoration */}
             <p className="text-center text-pink-500 text-sm font-medium mt-8">
               Made with love, just for this special moment ✨
             </p>
           </div>
         </div>
 
-        {/* Greeting Card Previews */}
         <div className="mt-14">
           <h2 className="text-2xl md:text-3xl font-bold text-pink-600 text-center mb-3">
             Choose Your Greeting Card
@@ -345,7 +337,6 @@ const GreetingCards = () => {
           </div>
 
           <div className="max-w-2xl mx-auto flex flex-col items-center mt-10 gap-5">
-            {/* Selected design */}
             <div className="px-5 py-2 rounded-full bg-pink-50 border border-pink-100">
               <p className="text-sm font-semibold text-pink-600">
                 Selected Design:{" "}
@@ -353,25 +344,12 @@ const GreetingCards = () => {
               </p>
             </div>
 
-            {/* Action buttons */}
             <div className="w-full flex flex-col sm:flex-row justify-center items-center gap-4">
-              {/* Download Button */}
               <button
+                type="button"
                 onClick={handleDownload}
                 disabled={isDownloading}
-                className="
-        group flex items-center justify-center gap-3
-        w-full sm:flex-1
-        px-6 py-3.5 rounded-xl
-        bg-gradient-to-r from-pink-500 to-rose-500
-        hover:from-pink-600 hover:to-rose-600
-        text-white font-semibold
-        shadow-lg shadow-pink-200/70
-        transition-all duration-300
-        hover:-translate-y-1 hover:shadow-xl
-        active:scale-95
-        disabled:opacity-60 disabled:cursor-not-allowed
-      "
+                className="group flex items-center justify-center gap-3 w-full sm:flex-1 px-6 py-3.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold shadow-lg shadow-pink-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 <span className="text-xl group-hover:translate-y-0.5 transition-transform">
                   ↓
@@ -382,23 +360,11 @@ const GreetingCards = () => {
                 </span>
               </button>
 
-              {/* WhatsApp Share Button */}
               <button
+                type="button"
                 onClick={handleShare}
                 disabled={isSharing}
-                className="
-        group flex items-center justify-center gap-3
-        w-full sm:flex-1
-        px-6 py-3.5 rounded-xl
-        bg-gradient-to-r from-[#25D366] to-[#128C7E]
-        hover:from-[#20BD5A] hover:to-[#0F806F]
-        text-white font-semibold
-        shadow-lg shadow-green-200/70
-        transition-all duration-300
-        hover:-translate-y-1 hover:shadow-xl
-        active:scale-95
-        disabled:opacity-60 disabled:cursor-not-allowed
-      "
+                className="group flex items-center justify-center gap-3 w-full sm:flex-1 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#25D366] to-[#128C7E] hover:from-[#20BD5A] hover:to-[#0F806F] text-white font-semibold shadow-lg shadow-green-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 <span className="text-xl group-hover:scale-110 transition-transform">
                   💬
@@ -410,14 +376,12 @@ const GreetingCards = () => {
               </button>
             </div>
 
-            {/* Download feedback */}
             {downloadMessage && (
               <p className="text-sm text-center text-gray-600">
                 {downloadMessage}
               </p>
             )}
 
-            {/* Share feedback */}
             {shareMessage && (
               <p className="text-sm text-center text-gray-600">
                 {shareMessage}

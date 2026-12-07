@@ -137,7 +137,7 @@ export default function FestivalCards() {
     setGeneratingAI(true);
     setStatusMsg("");
     try {
-      const data = await authFetch("/messages/generate", {
+      const data = await authFetch("/message/generate", {
         method: "POST",
         body: JSON.stringify({
           flowers: selectedFestival.flowers,

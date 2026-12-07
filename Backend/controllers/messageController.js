@@ -1,10 +1,10 @@
+
 const { model } = require("../config/gemini");
 const asyncHandler = require("../utils/asyncHandler");
 const retry = require("../utils/retry");
 
 const cache = new Map();
 
-// ⏱️ timeout helper
 const withTimeout = (promise, ms) => {
   return Promise.race([
     promise,
@@ -15,8 +15,6 @@ const withTimeout = (promise, ms) => {
 };
 
 const generateMessage = asyncHandler(async (req, res) => {
-  console.log("🔥 REQUEST BODY:", req.body);
-
   const {
     flowers = [],
     addOns = [],
@@ -26,16 +24,18 @@ const generateMessage = asyncHandler(async (req, res) => {
     personality = "",
   } = req.body;
 
-  // 💌 PROMPT → generate MULTIPLE messages
-const prompt = `
+  const flowerList = Array.isArray(flowers) ? flowers : [];
+  const addOnList = Array.isArray(addOns) ? addOns : [];
+
+  const prompt = `
 Generate only 3 different ${style} style messages for a flower bouquet.
 
 Details:
-Flowers: ${flowers.join(", ")}
+Flowers: ${flowerList.join(", ")}
 Occasion: ${occasion}
 Relationship: ${relationship}
 Personality: ${personality}
-Add-ons: ${(addOns || []).join(", ")}
+Add-ons: ${addOnList.join(", ")}
 
 Rules:
 - Each message should be emotional and natural
@@ -47,16 +47,17 @@ Return ONLY the messages.
 `;
 
   try {
-    // 🔥 CACHE CHECK
     if (cache.has(prompt)) {
-      console.log("⚡ CACHE HIT");
+      console.log("CACHE HIT");
       return res.json({ messages: cache.get(prompt) });
     }
 
-    // 🔥 GEMINI CALL
     const result = await retry(
       async () => {
-        return await withTimeout(model.generateContent(prompt), 5000);
+        return await withTimeout(
+          model.generateContent(prompt),
+          5000
+        );
       },
       3,
       1000
@@ -70,27 +71,24 @@ Return ONLY the messages.
 
     const text = (await response.text()).trim();
 
-    console.log("🤖 GEMINI TEXT:", text);
+    console.log("GEMINI TEXT:", text);
 
-    // ✅ CONVERT TEXT → ARRAY
     const messages = text
-      .split("\n\n")
+      .split(/\n\s*\n/)
       .map((msg) => msg.trim())
-      .filter((msg) => msg.length > 0);
+      .filter(Boolean);
 
     if (messages.length === 0) {
-      throw new Error("Empty messages");
+      throw new Error("Empty messages received from Gemini");
     }
 
-    // 🔥 CACHE
     cache.set(prompt, messages);
 
     return res.json({ messages });
 
   } catch (error) {
-    console.error("❌ GEMINI ERROR:", error.message);
+    console.error("GEMINI ERROR:", error.message);
 
-    // ✅ FALLBACK ARRAY
     const fallbackMessages = [
       `💐 Wishing you a beautiful ${occasion || "special"} filled with love and happiness!`,
       "🌸 May these flowers bring joy and warmth to your heart.",

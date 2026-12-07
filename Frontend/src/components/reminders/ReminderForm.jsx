@@ -168,7 +168,7 @@ const ReminderForm = ({ editingReminder }) => {
         {/* Reminder Days */}
         <div>
           <label className="block text-gray-700 mb-1">
-            Remind Me (Days Before)
+            Start Sending Reminders (Days Before)
           </label>
 
           <input
@@ -180,6 +180,10 @@ const ReminderForm = ({ editingReminder }) => {
             required
             className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-pink-300"
           />
+          <p className="text-sm text-gray-500 mt-1">
+  You'll receive a daily email from this many days before the occasion,
+  including the occasion day.
+</p>
         </div>
 
         {/* Error Message */}

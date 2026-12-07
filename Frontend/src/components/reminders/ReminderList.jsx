@@ -226,7 +226,7 @@ const ReminderList = () => {
                     Notification Schedule
                   </p>
                   <p className="text-sm font-semibold text-gray-700 mt-0.5">
-                    {reminder.reminderDaysBefore} days before
+                  Starts {reminder.reminderDaysBefore} days before · Daily until occasion
                   </p>
                 </div>
               </div>
