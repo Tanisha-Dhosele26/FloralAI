@@ -17,11 +17,14 @@ export const authFetch = async (endpoint, options = {}) => {
     },
   });
 
-  const data = await res.json();
+  const data = await res.json().catch(() => ({}));
 
   if (!res.ok) {
-    throw new Error(data.msg || data.message || "Request failed");
+    throw new Error(
+      data.msg || data.message || "Request failed"
+    );
   }
 
   return data;
 };
+
