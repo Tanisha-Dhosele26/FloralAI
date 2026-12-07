@@ -39,9 +39,9 @@ const App = () => {
         </Routes>
        
 
-      <Navbar />
+      {/* <Navbar /> */}
 
-      <Routes>
+      {/* <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/recommend" element={<Recommend />} />
         <Route path="/encyclopedia" element={<Encyclopedia />} />
@@ -51,7 +51,7 @@ const App = () => {
         <Route path="/profile" element={<Profile />} />
         <Route path="/myBouquets" element={<MyBouquets />} />
         <Route path="/cardDesign" element={<CardDesignPage />} />
-      </Routes>
+      </Routes> */}
 
       <Footer />
 
