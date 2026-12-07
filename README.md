@@ -1,448 +1,481 @@
-🌸 FloralAI – AI Powered Digital Bouquet & Greeting Card Platform
+# 🌸 FloralAI – AI-Powered Digital Gifting & Greeting Card Platform
 
-📌 Overview
+**FloralAI** is a full-stack AI-powered digital gifting platform designed to make expressing emotions more creative, personal, and meaningful.
 
-FloralAI is a modern full-stack web application that helps users create personalized digital bouquets and aesthetic greeting cards using AI-powered recommendations.
+The platform combines AI-powered flower recommendations, personalized greeting messages, digital bouquet creation, aesthetic greeting cards, and automated occasion reminders into one seamless experience.
 
-The platform recommends flowers based on occasions, relationships, emotions, and personality traits, then allows users to:
+Users can create personalized digital bouquets, explore the symbolic meanings of flowers, generate customized messages, design and download greeting cards, save their creations, and receive email reminders with AI-generated greeting card options for upcoming special occasions.
 
-💐 Generate beautiful bouquets
+---
 
-💌 Select AI-generated personalized messages
+## ✨ Key Features
 
-🎁 Add themed gift add-ons
+### 🌼 1. AI-Powered Flower Recommendation System
 
-🎨 Choose animated digital greeting card styles
+FloralAI provides personalized flower recommendations based on:
 
-📥 Download shareable bouquet cards
+- Occasion
+- Relationship
+- Personality
+- Mood and preferred style
 
-FloralAI combines emotional gifting with modern UI/UX and interactive digital experiences.
+**Supported occasions include:**
 
-✨ Current Features
+- Birthdays
+- Anniversaries
+- Proposals
+- Friendship
+- Special celebrations
 
-🌼 AI Flower Recommendation System
+Google Gemini generates context-aware flower recommendations to make every bouquet more meaningful.
 
-Users receive flower recommendations based on:
+Flower images are integrated using the Unsplash API.
 
-Occasion
+### 🌷 2. Flower Encyclopedia
 
-Relationship
+Explore the symbolic and emotional meanings of different flowers.
 
-Personality
+Features include:
 
-Mood & Style
+- Flower descriptions and information.
+- Symbolic meanings.
+- Emotional significance.
+- Interactive visual flower cards.
 
-Examples:
+**Examples:**
 
-Anniversary ❤️
+| Flower    | Symbolic Meaning         |
+| --------- | ------------------------ |
+| Rose      | Love and Passion         |
+| Lily      | Purity and Elegance      |
+| Sunflower | Happiness and Positivity |
+| Tulip     | Perfect Love             |
 
-Birthday 🎂
+### 💌 3. AI-Powered Personalized Message Generator
 
-Proposal 💍
+Generate personalized bouquet messages using Google Gemini.
 
-Friendship 😊
+Messages are customized based on:
 
-🌸 Flower Meaning System
+- Selected flowers.
+- Occasion.
+- Relationship.
+- Preferred writing style.
 
-Every recommended flower includes:
+Users receive multiple message suggestions and can select their favorite before creating their digital bouquet card.
 
-Flower name,
-Symbolic meaning,
-Emotional significance
+### 🎨 4. Digital Bouquet & Greeting Card Creation
 
-Example:
-
-Rose → Love & Passion ❤️
-
-Lily → Purity & Elegance ✨
-
-💌 AI Message Generator
-
-Generates multiple personalized bouquet messages based on:
-
-Selected flowers,
-Occasion,
-Relationship,
-Style
-
-Users can choose their favorite message before creating the bouquet card.
-
-🎁 Add-On Gift Selection
-
-Users can enhance bouquets with gifts like:
-
-🍫 Chocolates,
-
-🧸 Teddy Bears,
-
-💌 Greeting Cards,
-
-🎀 Decorative Elements,
-
-🎨 Digital Bouquet Card System
-
-One of the main highlights of FloralAI.
+One of FloralAI's main features is its interactive digital bouquet card creation system.
 
 Users can:
 
-✅ Choose from multiple aesthetic card themes
+- Create personalized digital bouquet cards.
+- Choose from multiple aesthetic card themes.
+- Add customized greeting messages.
+- Experience theme-based animations and decorations.
+- Download completed cards as images.
 
-✅ Generate animated digital greeting cards
+**Available Card Themes:**
 
-✅ Download bouquet cards as images
+| Theme       | Visual Experience                       |
+| ----------- | --------------------------------------- |
+| Romantic 💖 | Love-inspired gradients and decorations |
+| Elegant ✨   | Minimal and sophisticated designs       |
+| Festive 🎉  | Celebration-inspired visuals            |
+| Calm 🌿     | Soft and peaceful aesthetics            |
+| Luxury 💎   | Premium-looking visual styling          |
+| Sunset 🌅   | Warm sunset-inspired gradients          |
 
-✅ Experience theme-based visual effects
+**Smart Decoration System**
 
+Cards dynamically incorporate visual elements such as:
 
-🌟 Available Card Themes
+- Romantic stickers.
+- Sparkles and flowers.
+- Theme-specific decorations.
+- Celebration effects.
+- Decorative animations.
 
-Romantic 💖
+### 🎊 5. Interactive Animations & Visual Effects
 
-Elegant ✨
+FloralAI provides an engaging digital experience through:
 
-Festive 🎉
+- Confetti animations using `canvas-confetti`.
+- Smooth hover effects.
+- Interactive card scaling.
+- Smooth UI transitions.
+- Animated components using Framer Motion.
+- Theme-based visual effects.
 
-Calm 🌿
+### 🎉 6. Festival Greeting Cards
 
-Luxury 💎
+FloralAI also provides a dedicated festival greeting card experience.
 
-Sunset 🌅
+Features include:
 
-Each theme includes:
-
-Unique gradients,
-Stickers & decorations,
-Confetti animations,
-Different visual moods
-
-
-✨ Smart Decoration System
-
-Cards automatically include:
-
-Romantic stickers ❤️
-
-Sparkles ✨
-
-Flowers 🌸
-
-Luxury icons 💎
-
-Celebration decorations 🎉
-
-Decorations are dynamically placed to create a realistic aesthetic design.
-
-🎊 Animation Features
-
-Implemented animations include:
-
-Confetti effects using canvas-confetti
-
-Hover animations
-
-Interactive card scaling
-
-Smooth transitions
-
-Animated UI components with Framer Motion
-
-📥 Download Bouquet Card
-
-Users can download their final bouquet card as an image using:
-html-to-image
-Downloaded cards can be shared like digital greeting cards.
-
-🔐 Authentication System
-
-Implemented Authentication Features:
-
-✅ Signup
-
-✅ Login
-
-✅ JWT Authentication
-
-✅ Protected Routes
-
-✅ User Profile Page
-
-Users can securely manage their bouquet experience.
-
-👤 User Profile Dashboard
-
-The profile section includes:
-
-User information
-
-Bouquet dashboard
-
-Quick actions
-
-Navigation to:
-
-My Bouquets
-
-Create Bouquet
-
-Logout
-
-💐 My Bouquets Feature
-
-Users can:
-
-View previously created bouquets
-
-Revisit saved bouquet designs
-
-Reuse bouquet styles
-
-Access bouquet messages
-
-
-📖 Flower Encyclopedia
-
-Interactive encyclopedia page containing:
-
-Flower descriptions
-
-Meanings
-
-Symbolism
-
-Visual cards
-
-🛠 Tech Stack
-
-💻 Frontend
-
-React.js
-
-Tailwind CSS
-
-Framer Motion
-
-React Router DOM
-
-Material UI Icons
-
-⚙️ Backend
-
-Node.js
-
-Express.js
-
-JWT Authentication
-
-bcrypt
-
-REST APIs
-
-🗄 Database
-
-MongoDB
-
-Mongoose
-
-🤖 APIs & Libraries
-
-Unsplash API
-
-html-to-image
-
-canvas-confetti
-
-📂 Project Structure
-
-Bash
-
+- Festival-themed greeting card designs.
+- Interactive greeting card interfaces.
+- Festive decorations and visual elements.
+- Celebration-inspired animations.
+- Personalized digital greetings.
+
+Users can explore festival-themed designs and create visually engaging greetings for special celebrations.
+
+### 💐 7. My Bouquets – Saved Designs
+
+Users can access their previously created digital bouquets through their personal collection.
+
+Features include:
+
+- Save created bouquet designs.
+- View previously saved bouquets.
+- Revisit personalized messages.
+- Access saved digital creations.
+
+### 🎂 8. Occasion Reminders & Automated Email Notifications
+
+FloralAI helps users remember important occasions through an automated reminder and email notification system.
+
+**Key Features:**
+
+- Create birthday and anniversary reminders.
+- Store reminder details in MongoDB.
+- Manage saved occasion reminders.
+- Automated backend reminder checking through a scheduler.
+- Email notifications for upcoming occasions.
+- AI-generated greeting card options included in reminder emails.
+
+**How the Reminder Workflow Works:**
+
+1. Users create a reminder by entering occasion details.
+2. Reminder information is stored in the database.
+3. A scheduled backend process checks upcoming occasions.
+4. FloralAI prepares 2–3 greeting card options.
+5. Users receive an email containing the available greeting card options.
+6. Users visit the FloralAI platform to select their preferred design.
+7. Users can personalize their selected greeting before choosing to send it.
+
+This feature helps users prepare personalized digital greetings for important occasions without forgetting special dates.
+
+### 🔐 9. Authentication & User Dashboard
+
+FloralAI includes a secure authentication system and personalized user dashboard.
+
+**Authentication Features:**
+
+- User registration.
+- User login.
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Protected routes.
+- Authenticated API requests.
+
+**User Dashboard:**
+
+- Personalized user information.
+- Quick navigation.
+- Access to My Bouquets.
+- Bouquet creation.
+- Profile management.
+- Logout functionality.
+
+---
+
+## 🛠️ Technology Stack
+
+| Category            | Technologies                   |
+| ------------------- | ------------------------------ |
+| Frontend            | React.js                       |
+| Styling             | Tailwind CSS                   |
+| UI Components       | Material UI Icons              |
+| Animations          | Framer Motion, canvas-confetti |
+| Routing             | React Router DOM               |
+| Backend             | Node.js, Express.js            |
+| Database            | MongoDB, Mongoose              |
+| Authentication      | JWT, bcrypt                    |
+| AI Integration      | Google Gemini API              |
+| Image Integration   | Unsplash API                   |
+| Image Export        | html-to-image                  |
+| Scheduled Tasks     | Backend scheduling system      |
+| Email Notifications | Backend email integration      |
+| Version Control     | Git, GitHub                    |
+
+---
+
+## 🏗️ Application Architecture
+
+FloralAI follows a full-stack MERN architecture.
+
+```text
+                   ┌─────────────────────┐
+                   │        USER         │
+                   └──────────┬──────────┘
+                              │
+                              ▼
+                   ┌─────────────────────┐
+                   │   React Frontend    │
+                   │                     │
+                   │  Bouquet Creation   │
+                   │  Greeting Cards     │
+                   │  User Dashboard     │
+                   │  Occasion Reminders │
+                   └──────────┬──────────┘
+                              │
+                         REST APIs
+                              │
+                              ▼
+                   ┌─────────────────────┐
+                   │   Node.js + Express │
+                   │      Backend        │
+                   └──────────┬──────────┘
+                              │
+              ┌───────────────┼────────────────┐
+              │               │                │
+              ▼               ▼                ▼
+       ┌────────────┐  ┌────────────┐   ┌────────────┐
+       │  MongoDB   │  │ Gemini API │   │ Unsplash   │
+       │  Database  │  │            │   │    API     │
+       └────────────┘  └────────────┘   └────────────┘
+              │
+              ▼
+       ┌─────────────────────┐
+       │ Reminder Scheduler  │
+       │                     │
+       │ Occasion Checking   │
+       │ Greeting Options   │
+       │ Email Notifications │
+       └─────────────────────┘
+```
+
+---
+
+## 📂 Project Structure
+
+```text
 FloralAI/
 │
 ├── Frontend/
+│   ├── public/
 │   ├── src/
+│   │   ├── assets/
 │   │   ├── components/
+│   │   │   └── reminders/
 │   │   ├── pages/
 │   │   ├── utils/
-│   │   ├── assets/
-│   │   └── App.jsx
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── package.json
+│   └── .env
 │
 ├── Backend/
+│   ├── config/
 │   ├── controllers/
+│   ├── middleware/
 │   ├── models/
 │   ├── routes/
-│   ├── middleware/
-│   └── server.js
+│   ├── services/
+│   ├── server.js
+│   ├── package.json
+│   └── .env
 │
 └── README.md
+```
 
-⚙️ Installation & Setup
+*Note: This is a high-level representation of the project structure.*
 
-1️⃣ Clone Repository
+---
 
-Bash
+## ⚙️ Installation & Setup
 
+### Prerequisites
+
+Make sure the following are installed:
+
+- Node.js
+- npm
+- Git
+- MongoDB or MongoDB Atlas account
+- Google Gemini API key
+- Unsplash API access key
+
+### 1. Clone the Repository
+
+```bash
 git clone https://github.com/Tanisha-Dhosele26/FloralAI.git
 
 cd FloralAI
+```
 
-2️⃣ Frontend Setup
+### 2. Backend Setup
 
-Bash
-
-cd Frontend
-
-npm install
-
-npm run dev
-
-
-3️⃣ Backend Setup
-
-Bash
-
+```bash
 cd Backend
 
 npm install
+```
 
-npm run server
+Create a `.env` file inside the Backend directory.
 
-
-🔑 Environment Variables
-
-Create .env file inside Backend:
-
-Environment
-
+```env
 PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+GEMINI_API_KEY=your_gemini_api_key
+```
 
-MONGO_URI=your_mongodb_url
+Configure the email service credentials and other environment variables according to the backend implementation.
 
-JWT_SECRET=your_secret_key
+Start the backend:
 
-Create .env file inside Frontend:
+```bash
+npm run server
+```
 
-Environment
+### 3. Frontend Setup
 
-VITE_UNSPLASH_ACCESS_KEY=your_unsplash_key
+Open another terminal:
 
-📸 Major UI Highlights
+```bash
+cd Frontend
 
-✅ Glassmorphism UI
+npm install
+```
 
-✅ Animated Digital Greeting Cards
+Create a `.env` file inside the Frontend directory.
 
-✅ Responsive Mobile Design
+```env
+VITE_UNSPLASH_ACCESS_KEY=your_unsplash_access_key
+```
 
-✅ Interactive Card Selection
+Start the frontend:
 
-✅ Aesthetic Theme System
+```bash
+npm run dev
+```
 
-✅ Dynamic Stickers & Decorations
+The frontend will generally run at:
 
-✅ Modern Dashboard UI
+```text
+http://localhost:5173
+```
 
-🚀 Future Scope
+---
 
-Planned advanced features:
+## 🔒 Security
 
-✨ Canva-style drag & edit
+FloralAI implements several security practices:
 
-🔗 Shareable bouquet links
+- JWT-based user authentication.
+- Password hashing using bcrypt.
+- Protected backend routes.
+- Authenticated API requests.
+- Environment-based configuration.
+- Secure handling of API credentials.
 
-☁️ Cloud image storage
+**Important:** Never commit `.env` files, database credentials, API keys, or other sensitive information to GitHub.
 
-💳 Payment integration
+---
 
-🤖 Gemini AI integration
+## 👩‍💻 Team Contributions
 
-🌸 Realistic floating flower animations
+FloralAI was developed collaboratively by three team members, with contributions across frontend development, backend engineering, AI integration, database management, and feature implementation.
 
-🎵 Music-based bouquet cards
+### 🌸 Tanisha Dhosele
 
-📱 Instagram-story style exports
+**Frontend Development | AI Integration | Backend Development**
 
+- Designed and developed the main frontend interface.
+- Implemented responsive UI/UX and interactive components.
+- Integrated Google Gemini for AI-powered flower recommendations.
+- Developed the personalized AI message generation workflow.
+- Implemented the digital bouquet and greeting card creation system.
+- Developed card themes, decorations, and animations.
+- Worked on frontend authentication and user dashboard functionality.
+- Contributed to backend development and REST API integration.
+- Worked on saved bouquet functionality.
+- Contributed to the occasion reminder and automated email notification system.
 
-👩‍💻 Team Contribution 
+### 🌿 Vaishnavi Bisen
 
-Tanisha Dhosele → Frontend + AI Integration  
+**Backend Development | Database Management | Reminder System**
 
-Vaishnavi Bisen → Backend + Database
+- Developed backend functionality using Node.js and Express.js.
+- Implemented MongoDB database integration.
+- Developed and maintained REST APIs.
+- Implemented backend authentication functionality.
+- Worked on bouquet storage and database management.
+- Contributed to the updated occasion reminder system.
+- Implemented backend functionality for automated reminder processing and email notifications.
+- Developed the frontend interface for the occasion reminder feature.
 
-🌸 Tanisha Dhosele 
+### 🌺 Srashti Gupta
 
-Frontend Development
+**Festival Greeting Cards | Frontend Development**
 
-UI/UX Design
+- Developed the Festival Greeting Cards feature.
+- Designed and implemented the festival greeting card frontend.
+- Created festival-themed card interfaces and visual elements.
+- Implemented interactive greeting card experiences.
+- Contributed to the overall digital greeting experience of FloralAI.
 
-Digital Bouquet Card System
+---
 
-Authentication Frontend
+## 📊 Project Development Status
 
-Animation System
+| Module                          | Status        |
+| ------------------------------- | ------------- |
+| Frontend UI & Responsive Design | ✅ Completed   |
+| Authentication System           | ✅ Completed   |
+| AI Flower Recommendation        | ✅ Completed   |
+| AI Message Generation           | ✅ Completed   |
+| Flower Encyclopedia             | ✅ Completed   |
+| Digital Bouquet Card System     | ✅ Completed   |
+| Card Themes & Animations        | ✅ Completed   |
+| Festival Greeting Cards         | ✅ Completed   |
+| My Bouquets / Saved Designs     | ✅ Implemented |
+| Occasion Reminder System        | ✅ Implemented |
+| Automated Reminder Scheduler    | ✅ Implemented |
+| Email Notification Integration  | ✅ Implemented |
+| Production Deployment           | 🔄 Ongoing    |
 
-AI Recommendation Flow
+---
 
-Backend Development 
+## 🚀 Future Enhancements
 
-Gemini API integration 
+Potential future improvements include:
 
-API response handling
+- Shareable bouquet and greeting card links.
+- Cloud-based image storage.
+- More advanced AI-generated bouquet visuals.
+- Additional greeting card templates and customization.
+- Improved mobile sharing and social media exports.
+- Enhanced personalization features.
+- Music-based digital greeting experiences.
 
-🌿 Vaishnavi Bisen
+---
 
-Backend Development
+## 🌐 Project Links
 
-Database Integration
+**GitHub Repository:**
+[FloralAI – ](https://github.com/Tanisha-Dhosele26/FloralAI)
 
-REST APIs
+**Live Demo:**
+[FloralAI –](https://floral-ai-ten.vercel.app/)
 
-Authentication Backend
+---
 
-Bouquet Storage System
+## 🎯 Project Vision
 
-📊 Project Status
+FloralAI aims to modernize emotional gifting by bringing together artificial intelligence, personalized floral recommendations, digital greeting cards, and automated occasion reminders.
 
-Module
-Status
+By combining technology with the emotions behind gifting, FloralAI creates a more meaningful and interactive way to celebrate relationships and special occasions.
 
-Frontend UI
-✅ Completed
+---
 
-Authentication
-✅ Completed
+**Made with 💗 and 🌸 by Team FloralAI**
 
-Bouquet Recommendation
-✅ Completed
+**Team Members:** Tanisha Dhosele | Vaishnavi Bisen | Srashti Gupta
 
-Digital Card System
-✅ Completed
-
-Backend APIs
-✅ Completed
-
-AI Integration
-✅ Completed
-
-Deployment
-🔄 Planned
-
-🎯 Project Goal
-
-FloralAI aims to modernize emotional gifting by combining:
-
-AI-powered recommendations
-
-Beautiful digital experiences
-
-Personalized emotions
-
-Interactive bouquet creation
-
-into one seamless platform.
-
-
-🌸 Repository Link
-https://github.com/Tanisha-Dhosele26/FloralAI.git
-
-Live Demo : https://floral-ai-ten.vercel.app/
 
 
