@@ -16,7 +16,6 @@ const Recommend = () => {
   const [sweetSentence, setSweetSentence] = useState("");
 
   // Kept for compatibility with existing message and card flow.
-  // Add-on selector is temporarily hidden, not deleted.
   const [addOns] = useState([]);
 
   const [message, setMessage] = useState("");
@@ -45,22 +44,11 @@ const Recommend = () => {
       setBouquetOptions([]);
       setSelectedBouquet(null);
 
-      const res = await fetch(
-        "http://localhost:5000/api/flowers/generate",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(data),
-        }
-      );
-
-      if (!res.ok) {
-        throw new Error("Failed to generate flower recommendations");
-      }
-
-      const result = await res.json();
+      // Use centralized API configuration for production and local development
+      const result = await authFetch("/flowers/generate", {
+        method: "POST",
+        body: JSON.stringify(data),
+      });
 
       if (!result?.flowers?.length) {
         throw new Error("No flowers received");
@@ -375,4 +363,5 @@ const Recommend = () => {
 };
 
 export default Recommend;
+
 
