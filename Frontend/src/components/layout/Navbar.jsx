@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
@@ -5,7 +6,6 @@ import { Link } from "react-router-dom";
 import HomeIcon from "@mui/icons-material/Home";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import MenuBookIcon from "@mui/icons-material/MenuBook";
-import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 
@@ -13,7 +13,7 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [user, setUser] = useState(null);
 
-  // ✅ Load user safely
+  // Load user safely
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
 
@@ -27,11 +27,20 @@ const Navbar = () => {
     }
   }, []);
 
-  // ✅ Listen for login/logout updates
+  // Listen for login/logout updates
   useEffect(() => {
     const handleStorageChange = () => {
       const storedUser = localStorage.getItem("user");
-      setUser(storedUser ? JSON.parse(storedUser) : null);
+
+      if (storedUser && storedUser !== "undefined") {
+        try {
+          setUser(JSON.parse(storedUser));
+        } catch (err) {
+          setUser(null);
+        }
+      } else {
+        setUser(null);
+      }
     };
 
     window.addEventListener("storage", handleStorageChange);
@@ -43,7 +52,7 @@ const Navbar = () => {
 
   return (
     <nav className="fixed top-0 w-full z-50 backdrop-blur-md bg-white/30 border-b border-white/40 shadow-md">
-      
+
       <div className="flex items-center justify-between p-4 max-w-7xl mx-auto">
 
         {/* Logo */}
@@ -72,6 +81,10 @@ const Navbar = () => {
             </Link>
           </li>
 
+          <li className="hover:text-pink-500">
+            <Link to="/festival-cards">Festival Cards</Link>
+          </li>
+
           {user ? (
             <li className="hover:text-pink-500">
               <Link to="/profile">Profile</Link>
@@ -81,14 +94,12 @@ const Navbar = () => {
               <li className="hover:text-pink-500">
                 <Link to="/login">Login</Link>
               </li>
+
               <li className="hover:text-pink-500">
                 <Link to="/signup">Signup</Link>
               </li>
             </>
           )}
-          <li className="hover:text-pink-500 flex items-center gap-1">
-  <Link to="/festival-cards">Festival Cards</Link>
-</li>
 
         </ul>
 
@@ -96,6 +107,7 @@ const Navbar = () => {
         <button
           className="md:hidden"
           onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
         >
           {isOpen ? <CloseIcon /> : <MenuIcon />}
         </button>
@@ -103,38 +115,69 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-white/40 backdrop-blur-md px-6 py-4 space-y-4">
+        <div className="md:hidden bg-white/90 backdrop-blur-md px-6 py-4 space-y-4">
 
-          <Link to="/" onClick={() => setIsOpen(false)} className="flex gap-2">
+          <Link
+            to="/"
+            onClick={() => setIsOpen(false)}
+            className="flex gap-2 items-center hover:text-pink-500"
+          >
             <HomeIcon /> Home
           </Link>
 
-          <Link to="/recommend" onClick={() => setIsOpen(false)} className="flex gap-2">
+          <Link
+            to="/recommend"
+            onClick={() => setIsOpen(false)}
+            className="flex gap-2 items-center hover:text-pink-500"
+          >
             <AutoAwesomeIcon /> Recommendation
           </Link>
 
-          <Link to="/encyclopedia" onClick={() => setIsOpen(false)} className="flex gap-2">
+          <Link
+            to="/encyclopedia"
+            onClick={() => setIsOpen(false)}
+            className="flex gap-2 items-center hover:text-pink-500"
+          >
             <MenuBookIcon /> Encyclopedia
           </Link>
 
-          <Link to="/orderSummary" onClick={() => setIsOpen(false)} className="flex gap-2">
-            <ShoppingCartIcon /> Order
+          {/* Festival Cards */}
+          <Link
+            to="/festival-cards"
+            onClick={() => setIsOpen(false)}
+            className="flex gap-2 items-center hover:text-pink-500"
+          >
+            <AutoAwesomeIcon /> Festival Cards
           </Link>
 
           {user ? (
-            <Link to="/profile" onClick={() => setIsOpen(false)}>
+            <Link
+              to="/profile"
+              onClick={() => setIsOpen(false)}
+              className="block hover:text-pink-500"
+            >
               Profile
             </Link>
           ) : (
             <>
-              <Link to="/login" onClick={() => setIsOpen(false)}>
+              <Link
+                to="/login"
+                onClick={() => setIsOpen(false)}
+                className="block hover:text-pink-500"
+              >
                 Login
               </Link>
-              <Link to="/signup" onClick={() => setIsOpen(false)}>
+
+              <Link
+                to="/signup"
+                onClick={() => setIsOpen(false)}
+                className="block hover:text-pink-500"
+              >
                 Signup
               </Link>
             </>
           )}
+
         </div>
       )}
     </nav>
